@@ -1,0 +1,14 @@
+{
+  "title": "資工只有兩個難題",
+  "setup": "寫程式最難的有兩件事。",
+  "punchline": "清快取、命名，還有數錯一個。",
+  "highlight": "數錯一個",
+  "explanation": "明明說有兩件，卻列了三件。講者一本正經地示範 off-by-one，數量剛好差一。",
+  "art": "terminal",
+  "sources": [
+    {
+      "label": "改寫自 Leon Bambrick 的版本",
+      "url": "https://martinfowler.com/bliki/TwoHardThings.html"
+    }
+  ]
+}

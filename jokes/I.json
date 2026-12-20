@@ -1,0 +1,14 @@
+{
+  "title": "遞迴的查法",
+  "setup": "我翻開字典，終於查到「遞迴」。",
+  "punchline": "上面寫著「請見遞迴」。",
+  "highlight": "請見遞迴",
+  "explanation": "答案把你送回同一個詞條，連解釋也在示範遞迴。少了停止條件，讀者只能愣在原地。",
+  "art": "book",
+  "sources": [
+    {
+      "label": "改寫自布朗大學遞迴講義",
+      "url": "https://cs.brown.edu/courses/csci0040/lectures/lec08.pdf#page=5"
+    }
+  ]
+}

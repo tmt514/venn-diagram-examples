@@ -1,0 +1,14 @@
+{
+  "title": "二進位的人口普查",
+  "setup": "世上有 10 種人。",
+  "punchline": "懂二進位的，跟不懂的。",
+  "highlight": "二進位",
+  "explanation": "台下還在等第三種，講者已經翻頁了。二進位的 10 就是十進位的 2，這一秒的沉默正是笑點。",
+  "art": "binary",
+  "sources": [
+    {
+      "label": "改寫自南加大民俗檔案",
+      "url": "https://folklore.usc.edu/computer-science-joke-5/"
+    }
+  ]
+}

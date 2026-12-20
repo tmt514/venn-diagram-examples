@@ -1,0 +1,14 @@
+{
+  "title": "下午茶的錯誤代碼",
+  "setup": "我叫茶壺煮一杯咖啡。",
+  "punchline": "它回我「418，我是茶壺。」",
+  "highlight": "418",
+  "explanation": "愚人節的咖啡壺通訊協定，居然一本正經地替茶壺寫了拒絕煮咖啡的錯誤代碼。",
+  "art": "teapot",
+  "sources": [
+    {
+      "label": "改寫自 RFC 2324 §2.3.2",
+      "url": "https://www.rfc-editor.org/rfc/rfc2324.html#section-2.3.2"
+    }
+  ]
+}

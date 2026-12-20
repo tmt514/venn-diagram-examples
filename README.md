@@ -8,6 +8,17 @@
 
 試試 [E 棋友互嗆](https://tmt514.github.io/venn-diagram-examples/#E-0) 和 [F 老爸下棋](https://tmt514.github.io/venn-diagram-examples/#F-1)，再切換「我覺得這是爛梗」。分享連結會保留這一則和你的判讀。
 
+## 選一組試試
+
+每組六則，可以用箭頭換組。點「全部笑話」可以依關鍵字搜尋，也可以同時選幾個分類。試著選「諧音梗」和「垃圾話」，再對照同一句話在不同場合的讀法。
+
+| 組別 | 從這裡開始 |
+| --- | --- |
+| A 到 F · 原始圖表 | [B 不歸鹿](https://tmt514.github.io/venn-diagram-examples/#B-0) |
+| G 到 L · 資工 | [G 瓦力投稿的 MBTI 笑話](https://tmt514.github.io/venn-diagram-examples/#G-1)、[K 下午茶的錯誤代碼](https://tmt514.github.io/venn-diagram-examples/#K-0) |
+| M 到 R · 生活 | [N 故宮的六連瓶](https://tmt514.github.io/venn-diagram-examples/#N-0)、[O 魷魚的口試](https://tmt514.github.io/venn-diagram-examples/#O-0) |
+| S 到 X · 對戰 | [U 最後一招](https://tmt514.github.io/venn-diagram-examples/#U-0)、[X 讓我兩步](https://tmt514.github.io/venn-diagram-examples/#X-0) |
+
 ## 五類怎麼分？
 
 | 類別 | 先問自己 |
@@ -18,7 +29,9 @@
 | 爛梗 | 你自己覺得牽強、聽膩了嗎？ |
 | 垃圾話 | 在這個場合，說的人有意挑釁對手嗎？ |
 
-每一則都把台詞、場合和聽眾反應一起看。五類共有 31 種非空組合，圖上的面積沒有統計意義。尚未收錄例子的區域也歡迎投稿。各例的出處、辭典和研究連結都在網頁的「分類與出處」。
+每一則都把台詞、場合和聽眾反應一起看。五類共有 31 種非空組合，圖上的面積沒有統計意義。這 24 則精選有 17 種預設判讀。切換「爛梗」就能走遍 31 種組合，還能讓 [L 跑到所有圈外](https://tmt514.github.io/venn-diagram-examples/#L-0)。各例的出處、辭典和研究連結都在網頁的「分類與出處」。
+
+投稿可以指定分類。省略 tags 時，[分類程式](scripts/classify.mjs)會根據情境說明中的文字線索推測標籤，過程不需要外部 API。若無法判斷，檢查會提示投稿人補充說明或直接指定分類。「爛梗」不由程式推測。
 
 ## 怎麼投稿？
 

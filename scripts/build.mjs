@@ -10,6 +10,8 @@ const output = join(root, '_site')
 const read = name => readFileSync(join(source, name), 'utf8')
 const images = readdirSync(join(source, 'art')).filter(f => f.endsWith('.svg'))
 const jokes = loadCatalog(join(root, 'jokes'), images.map(f => f.slice(0, -4)))
+const automatic = jokes.filter(joke => joke.auto)
+for (const joke of automatic) console.log('自動分類 ' + joke.id + ' ' + joke.title + ' → ' + joke.tags.join('、'))
 const data = { jokes, sets, positions, radii, ratingBit }
 
 // One payload for the entire deck. Text from contributors must never close the script tag.

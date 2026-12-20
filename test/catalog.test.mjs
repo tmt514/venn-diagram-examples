@@ -73,3 +73,36 @@ test('the contribution guide includes a working example', () => {
   const example = JSON.parse(guide.split('~~~json')[1].split('~~~')[0])
   assert.equal(buildCatalog([['example', example]], images).length, 1)
 })
+
+test('classification infers several tags from context when tags are omitted', () => {
+  const { tags, ...untagged } = sample
+  const infer = explanation => buildCatalog([['example', { ...untagged, explanation }]], images)[0]
+  const entry = infer('老爸故意拿同音字挑釁對手，場邊觀眾當場語塞。')
+  assert.equal(entry.auto, true)
+  assert.deepEqual(entry.tags, ['諧音梗', '冷笑話', 'dad joke', '垃圾話'])
+  assert.equal(entry.mask, 23)
+  assert.deepEqual(infer('這句不用諧音，聽眾卻愣住了。').tags, ['冷笑話'])
+  assert.deepEqual(infer('他在場上互嗆，旁人覺得是爛梗。').tags, ['垃圾話'])
+  assert.throws(() => infer('這位爸爸今天帶小孩上學。'), /線索不足/)
+  const chosen = validate({ explanation: '老爸故意說了個諧音梗。' })[0]
+  assert.equal(chosen.auto, false)
+  assert.deepEqual(chosen.tags, tags)
+})
+
+test('the community contribution retains its credit and chosen tags', () => {
+  const joke = loadCatalog('jokes', images).find(j => j.id === 'G')
+  assert.equal(joke.author, '瓦力')
+  assert.equal(joke.sources[0].url, 'https://github.com/tmt514/venn-diagram-examples/issues/1')
+  assert.deepEqual(joke.tags, ['諧音梗', '冷笑話', '爛梗'])
+  assert.equal(joke.auto, false)
+})
+
+test('the four groups reach every nonempty intersection plus the outside', () => {
+  const deck = loadCatalog('jokes', images).slice(0, 24)
+  assert.equal(deck.map(j => j.id).join(''), 'ABCDEFGHIJKLMNOPQRSTUVWX')
+  const totals = new Set(deck.map(j => j.mask))
+  assert.equal(totals.size, 17)
+  const reachable = new Set(deck.flatMap(j => [j.mask & ~ratingBit, j.mask | ratingBit]))
+  assert.deepEqual(reachable, new Set(positions.keys()))
+  assert.deepEqual(deck.filter(j => (j.mask & 17) === 17).map(j => j.id), ['E', 'F', 'U', 'W'])
+})

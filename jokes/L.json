@@ -1,0 +1,17 @@
+{
+  "title": "在我的電腦上可以跑",
+  "setup": "每次出包，他都說同一句。",
+  "punchline": "「在我電腦上能跑啊。」",
+  "highlight": "在我電腦上",
+  "explanation": "第一次我還回了貼圖，第十次只覺得聽膩了。要是你還喜歡這個老梗，關掉開關，它就會跑到五個圈外。",
+  "art": "terminal",
+  "tags": [
+    "爛梗"
+  ],
+  "sources": [
+    {
+      "label": "改寫自 HPI 虛擬化講義的迷因",
+      "url": "https://hpi.de/oldsite/fileadmin/user_upload/fachgebiete/boettinger/documents/Kurse_WS_2425/Introduction_to_IT_Systems_for_Digital_Health_Experts/09_Virtualization.pdf#page=33"
+    }
+  ]
+}

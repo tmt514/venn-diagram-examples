@@ -1,0 +1,20 @@
+{
+  "title": "MBTI 與計算複雜度",
+  "setup": "INFP 跟 ENTP 有什麼共通點？",
+  "punchline": "他們是 NP-complete。",
+  "highlight": "NP-complete",
+  "explanation": "兩型都有 N、P，唸著唸著就從人格測驗跳到演算法課。依投稿人的分法，這種字母雙關也算諧音梗。",
+  "art": "np",
+  "tags": [
+    "諧音梗",
+    "冷笑話",
+    "爛梗"
+  ],
+  "author": "瓦力",
+  "sources": [
+    {
+      "label": "GitHub 投稿 #1",
+      "url": "https://github.com/tmt514/venn-diagram-examples/issues/1"
+    }
+  ]
+}

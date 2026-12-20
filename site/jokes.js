@@ -5,7 +5,7 @@
   const image = name => artwork?.[name] ?? 'art/' + name + '.svg'
   const byId = new Map(jokes.map((joke, index) => [joke.id, { ...joke, index }]))
   const ratings = new Map(jokes.map(joke => [joke.id, Boolean(joke.mask & ratingBit)]))
-  const shortId = id => /^[A-F]$/.test(id) ? id : '✦'
+  const shortId = id => /^[A-X]$/.test(id) ? id : String(byId.get(id).index + 1)
   let current
 
   function svg(parent, tag, attrs, text) {
@@ -26,9 +26,12 @@
     return { name, area, border, label, fill }
   })
 
+  function reading(joke) {
+    return (joke.mask & ~ratingBit) | (ratings.get(joke.id) ? ratingBit : 0)
+  }
+
   function renderSets() {
-    const rated = ratings.get(current.id)
-    const mask = (current.mask & ~ratingBit) | (rated ? ratingBit : 0)
+    const mask = reading(current)
     const names = []
     const equation = get('equation')
     equation.replaceChildren()
@@ -54,9 +57,11 @@
     if (!names.length) equation.textContent = '目前不屬於這五類'
     const [x, y, scale = .94] = positions[mask]
     get('point').style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')'
-    get('pin').textContent = shortId(current.id)
+    const pin = get('pin')
+    pin.textContent = shortId(current.id)
+    pin.style.fontSize = Math.min(30, 55 / pin.textContent.length) + 'px'
     get('venn').setAttribute('aria-label', current.title + '，' + (names.join('、') || equation.textContent))
-    get('bad').checked = rated
+    get('bad').checked = ratings.get(current.id)
   }
 
   function credit(parent, joke) {
@@ -72,24 +77,49 @@
     }
   }
 
-  // Keep the original poster letters as shortcuts. All submissions are in the searchable list.
-  const shortcuts = new Map()
-  for (const id of 'ABCDEF') {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.textContent = id
-    button.setAttribute('aria-label', id + ' ' + byId.get(id).title)
-    button.addEventListener('click', () => select(id))
-    shortcuts.set(id, button)
-    document.querySelector('.tabs').append(button)
+  // Page through six choices at a time. The URL always uses the stable file ID.
+  const pageSize = 6
+  const pageCount = Math.ceil(jokes.length / pageSize)
+  const tabs = document.querySelector('.tabs')
+  let page = -1
+
+  function turnPage(step) {
+    const next = (page + step + pageCount) % pageCount
+    select(jokes[next * pageSize].id)
+  }
+
+  get('prev').addEventListener('click', () => turnPage(-1))
+  get('next').addEventListener('click', () => turnPage(1))
+
+  function updateTabs() {
+    const selectedPage = Math.floor(current.index / pageSize)
+    if (page !== selectedPage) {
+      page = selectedPage
+      const start = page * pageSize
+      tabs.replaceChildren()
+      for (const joke of jokes.slice(start, start + pageSize)) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.dataset.id = joke.id
+        button.textContent = shortId(joke.id)
+        button.title = joke.title
+        button.setAttribute('aria-label', shortId(joke.id) + ' ' + joke.title)
+        button.addEventListener('click', () => select(joke.id))
+        tabs.append(button)
+      }
+    }
+    for (const button of tabs.children) {
+      button.setAttribute('aria-pressed', String(button.dataset.id === current.id))
+    }
   }
 
   function render(id) {
     current = byId.get(id)
-    shortcuts.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)))
+    updateTabs()
     get('scene').src = image(current.art || 'mark')
     const { setup, punchline, highlight } = current
     const quote = get('quote')
+    quote.classList.toggle('compact', Math.max(setup.length, punchline.length) > 12)
     quote.replaceChildren(setup, document.createElement('br'))
     if (highlight) {
       const mark = document.createElement('mark')
@@ -107,7 +137,7 @@
   function locationState() {
     const match = /^#([\w-]+)-([01])$/.exec(location.hash)
     const key = match?.[1] || ''
-    const id = /^[a-f]$/i.test(key) ? key.toUpperCase() : key
+    const id = /^[a-x]$/i.test(key) ? key.toUpperCase() : key
     if (byId.has(id)) {
       ratings.set(id, match[2] === '1')
       render(id)
@@ -150,13 +180,39 @@
   locationState()
 
   get('count').textContent = jokes.length
+  let filterMask = 0
+  flowers.forEach(({ name, fill }, index) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = name
+    button.setAttribute('aria-pressed', 'false')
+    button.style.setProperty('--wash', fill + 'a6')
+    button.addEventListener('click', () => {
+      filterMask ^= 1 << index
+      button.setAttribute('aria-pressed', String(Boolean(filterMask & (1 << index))))
+      renderChoices()
+    })
+    get('filters').append(button)
+  })
+
+  function resetChoices() {
+    get('search').value = ''
+    filterMask = 0
+    for (const button of get('filters').children) button.setAttribute('aria-pressed', 'false')
+    renderChoices()
+  }
+
+  get('reset').addEventListener('click', resetChoices)
+
   function renderChoices() {
     const query = get('search').value.trim().toLowerCase()
     const list = document.createDocumentFragment()
     for (const joke of jokes) {
-      const tags = sets.filter((_, i) => (1 << i) === ratingBit ? ratings.get(joke.id) : joke.mask & (1 << i))
-        .map(([name]) => name).join(' · ')
-      const text = [joke.title, joke.id, joke.setup, joke.punchline, joke.author, tags].join(' ')
+      const mask = reading(joke)
+      if ((mask & filterMask) !== filterMask) continue
+      const tags = sets.filter((_, i) => mask & (1 << i)).map(([name]) => name).join(' · ')
+      const text = [joke.title, joke.id, joke.setup, joke.punchline, joke.author, tags, joke.explanation,
+        ...(joke.sources || []).map(source => source.label)].join(' ')
       if (!text.toLowerCase().includes(query)) continue
       const button = document.createElement('button')
       button.type = 'button'
@@ -172,7 +228,10 @@
       })
       list.append(button)
     }
-    get('empty').hidden = list.childElementCount > 0
+    const count = list.childElementCount
+    get('matches').textContent = filterMask ? '同時符合的笑話有 ' + count + ' 則' : '共 ' + count + ' 則，可複選分類找交集'
+    get('reset').hidden = !filterMask && !query
+    get('empty').hidden = count > 0
     get('choices').replaceChildren(list)
   }
   get('search').addEventListener('input', renderChoices)
@@ -186,6 +245,7 @@
       const details = document.createElement('span')
       credit(details, joke)
       details.prepend(joke.title + ' · ')
+      if (joke.auto) details.append(' · 自動分類')
       row.append(key, details)
       get('credits').append(row)
     }
@@ -194,10 +254,7 @@
   for (const button of document.querySelectorAll('[data-dialog]')) {
     button.addEventListener('click', () => {
       const dialog = get(button.dataset.dialog)
-      if (dialog.id === 'library') {
-        get('search').value = ''
-        renderChoices()
-      }
+      if (dialog.id === 'library') resetChoices()
       if (dialog.id === 'notes') renderCredits()
       dialog.showModal()
       dialog.scrollTop = 0

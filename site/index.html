@@ -69,7 +69,10 @@
     </section>
     <section class="notebook" aria-label="選個笑話，看看交集">
       <div class="selector">
-        <div class="tabs" role="group" aria-label="選擇笑話">
+        <div class="pager">
+          <button type="button" class="turn" id="prev" aria-label="上一組笑話"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="tabs" role="group" aria-label="選擇笑話"></div>
+          <button type="button" class="turn" id="next" aria-label="下一組笑話"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
         <button class="random" id="random" type="button" aria-label="隨機抽另一則笑話"><svg class="ico" aria-hidden="true"><use href="#dice"/></svg>抽一則</button>
       </div>
@@ -115,7 +118,7 @@
         <dt><img src="art/trash.svg" alt="">垃圾話</dt><dd>這裡取對戰互嗆的用法。重點在挑釁對手，不一定要有笑點。</dd>
       </dl>
       <h3>例子從哪裡來？</h3>
-      <p>這是概念示意圖，沒有統計各類笑話的比例。沒有標出例子的交集，也可能存在其他例子。</p>
+      <p>台詞、場合和反應都會影響分類。標有「自動分類」的例子由程式從情境說明找線索，例如同音、冷場或挑釁。投稿人指定的分類優先，「爛梗」由你決定。</p>
       <ul id="credits"></ul>
       <h3>延伸閱讀</h3>
       <p class="more"><a href="https://dictionary.cambridge.org/us/dictionary/english/dad-joke" target="_blank" rel="noreferrer">Cambridge Dictionary 的 dad joke 定義</a>
@@ -146,8 +149,10 @@
     </div>
     <div class="body">
       <input type="search" id="search" placeholder="找笑話、分類或投稿人" aria-label="找笑話、分類或投稿人" autocomplete="off">
+      <div class="filters" id="filters" role="group" aria-label="篩選同時符合的類別"></div>
+      <div class="summary"><span id="matches" role="status"></span><button type="button" id="reset">全部顯示</button></div>
       <div id="choices"></div>
-      <p id="empty" role="status" hidden>找不到相符的笑話，換個關鍵字試試。</p>
+      <p id="empty" role="status" hidden>找不到相符的笑話，試試少選一個分類或換個關鍵字。</p>
     </div>
   </dialog>
   <dialog id="contribute" aria-labelledby="contributeTitle">

@@ -1,0 +1,14 @@
+{
+  "title": "只能問一題",
+  "setup": "「爸，我可以問你一個問題嗎？」",
+  "punchline": "「可以。你問完了。」",
+  "highlight": "問完了",
+  "explanation": "爸爸故意把開場白算成第一題。我愣了兩秒，手上的數學作業連翻都還沒翻開。",
+  "art": "dad",
+  "sources": [
+    {
+      "label": "改寫自 Reddit 上的父子問答",
+      "url": "https://www.reddit.com/r/Showerthoughts/comments/kronxo/"
+    }
+  ]
+}

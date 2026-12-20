@@ -27,6 +27,7 @@ body:
     id: tags
     attributes:
       label: 你覺得它屬於哪些類別？
+      description: 可複選。也可以留空，整理成 JSON 後會依情境說明自動分類。
       multiple: true
       options:
         - 諧音梗
@@ -35,11 +36,11 @@ body:
         - 爛梗
         - 垃圾話
     validations:
-      required: true
+      required: false
   - type: textarea
     id: explanation
     attributes:
-      label: 為什麼這樣分？
+      label: 笑點和情境是什麼？
       description: 誰在什麼場合說了這句話？如果有相同台詞的範例，請說明新情境。
     validations:
       required: true
