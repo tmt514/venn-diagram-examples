@@ -1,0 +1,52 @@
+name: 投稿一則笑話
+description: 寫下台詞和情境，讓大家一起判斷它落在哪個交集。
+title: "[投稿] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        歡迎投稿！內容會公開，請用可以公開的暱稱。想自己加檔案的話，可以直接[送 Pull Request](https://github.com/tmt514/venn-diagram-examples/blob/main/CONTRIBUTING.md)。
+  - type: input
+    id: title
+    attributes:
+      label: 笑話的短標題
+      placeholder: 不歸鹿
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: 笑話怎麼講？
+      description: 第一行鋪陳，第二行揭曉笑點。
+      placeholder: |
+        有頭鹿長大就不回家，
+        成了「不歸鹿」。
+    validations:
+      required: true
+  - type: dropdown
+    id: tags
+    attributes:
+      label: 你覺得它屬於哪些類別？
+      multiple: true
+      options:
+        - 諧音梗
+        - 冷笑話
+        - dad joke
+        - 爛梗
+        - 垃圾話
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: 為什麼這樣分？
+      description: 誰在什麼場合說了這句話？如果有相同台詞的範例，請說明新情境。
+    validations:
+      required: true
+  - type: textarea
+    id: credit
+    attributes:
+      label: 署名與出處
+      description: 請填希望顯示的暱稱或「匿名」。若為改寫，請附原始出處和網址。
+    validations:
+      required: true

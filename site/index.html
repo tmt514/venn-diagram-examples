@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="五種笑話，一張互動文氏圖。從不歸鹿到老爸的棋蹟，看看一句話可以同時是哪幾種梗。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="笑話複雜度類別圖">
+  <meta property="og:description" content="一個笑話可以同時是哪幾種梗？換個例子，看看你的判斷會把它移到哪裡。">
+  <meta property="og:image" content="https://tmt514.github.io/venn-diagram-examples/preview.png">
+  <meta property="og:image:alt" content="一隻離家的小鹿與五種笑話的文氏圖">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="art/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>笑話複雜度類別圖 · Joke Complexity Classes</title>
+  <noscript><style>nav, .notebook, #venn, .intersection, footer {display:none} main {display:block}</style></noscript>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 13.8 4-4M8 9l-4 4a5 5 0 0 0 7 7l4-4M16 15l4-4a5 5 0 0 0-7-7L9 8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(13 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1m7.8 8h.1m-8 0h.1M16 8h.1M12 12h.1" stroke-width="2.7"/></g></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="identity">
+      <img src="art/mark.svg" width="60" height="60" alt="">
+      <div>
+        <h1>笑話複雜度類別圖</h1>
+        <p lang="en">Joke Complexity Classes</p>
+      </div>
+    </div>
+    <nav aria-label="工具">
+      <button type="button" aria-label="分類與出處" data-dialog="notes" aria-haspopup="dialog">
+        <svg class="ico" aria-hidden="true"><use href="#book"/></svg><span class="long">分類與出處</span>
+      </button>
+      <button type="button" aria-label="下載圖表" data-dialog="downloads" aria-haspopup="dialog">
+        <svg class="ico" aria-hidden="true"><use href="#download"/></svg><span class="long">下載圖表</span>
+      </button>
+      <button type="button" id="copy" class="primary" aria-label="複製目前的分享連結">
+        <svg class="ico" aria-hidden="true"><use href="#link"/></svg><span>分享<span class="long">連結</span></span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section class="plot" aria-label="五類笑話的交集">
+      <div class="paper">
+        <svg id="venn" role="img" aria-label="笑話的五個類別" viewBox="48 175 1134 1092" xmlns="http://www.w3.org/2000/svg">
+          <g id="areas"></g>
+          <g id="outlines"></g>
+          <g id="names"></g>
+          <g id="point" transform="translate(825 527)">
+            <circle class="halo" r="30"/>
+            <circle r="23" class="spot"/>
+            <text id="pin" text-anchor="middle" y="10.3">B</text>
+          </g>
+        </svg>
+        <noscript><img src="downloads/joke-overlaps.png" alt="完整圖表，含六個例子的判讀"></noscript>
+      </div>
+      <div class="intersection" aria-live="polite">
+        <span id="equation"></span>
+      </div>
+    </section>
+    <section class="notebook" aria-label="選個笑話，看看交集">
+      <div class="selector">
+        <div class="tabs" role="group" aria-label="選擇笑話">
+        </div>
+        <button class="random" id="random" type="button" aria-label="隨機抽另一則笑話"><svg class="ico" aria-hidden="true"><use href="#dice"/></svg>抽一則</button>
+      </div>
+      <article class="sheet">
+        <div class="story" aria-live="polite" aria-atomic="true">
+          <div class="art"><img id="scene" alt=""></div>
+          <h2 id="quote"></h2>
+          <p id="clue"></p>
+          <p id="source"></p>
+        </div>
+        <label class="opinion" for="bad">
+          <img src="art/bad.svg" alt="" width="45" height="32">
+          <span>我覺得這是爛梗</span>
+          <input type="checkbox" id="bad" role="switch">
+          <span class="switch" aria-hidden="true"><i></i></span>
+        </label>
+      </article>
+      <div class="community">
+        <button type="button" data-dialog="library" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>全部笑話<span id="count"></span></button>
+        <button type="button" data-dialog="contribute" aria-haspopup="dialog"><span class="plus" aria-hidden="true">＋</span>貢獻笑話</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="legend" aria-label="圖例"><span><i class="line"></i>符合的類別</span><span><i class="line dashed"></i>其他類別</span><span><i class="dot"></i>笑話落點</span></div>
+    <p>同一句話可以有多種解讀，圖形面積不代表出現頻率。</p>
+    <a class="repo" href="https://github.com/tmt514/venn-diagram-examples" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="notes" aria-labelledby="notesTitle">
+    <div class="dialog-title">
+      <h2 id="notesTitle">分類與出處</h2>
+      <button type="button" class="close" aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="body">
+      <h3>一個笑話能跨幾類？</h3>
+      <p>這裡把一句話連同說話的場合、聽眾的反應一起看。拿 E 和 F 來試試，台詞相同，換個人開口，判讀也可能跟著變。</p>
+      <dl>
+        <dt><img src="art/pun.svg" alt="">諧音梗</dt><dd>靠相同或相近的讀音製造另一層意思。也能用在店名或廣告。</dd>
+        <dt><img src="art/cold.svg" alt="">冷笑話</dt><dd>答案出乎意料，又讓人一時語塞。有時就是那一秒的沉默最好笑。</dd>
+        <dt><img src="art/dad.svg" alt=""><span lang="en">dad joke</span></dt><dd>溫和、老套，常靠雙關逗人翻白眼。任何人都可以講。</dd>
+        <dt><img src="art/bad.svg" alt="">爛梗</dt><dd>這一項由你決定。嫌梗無趣或牽強，就把開關打開。</dd>
+        <dt><img src="art/trash.svg" alt="">垃圾話</dt><dd>這裡取對戰互嗆的用法。重點在挑釁對手，不一定要有笑點。</dd>
+      </dl>
+      <h3>例子從哪裡來？</h3>
+      <p>這是概念示意圖，沒有統計各類笑話的比例。沒有標出例子的交集，也可能存在其他例子。</p>
+      <ul id="credits"></ul>
+      <h3>延伸閱讀</h3>
+      <p class="more"><a href="https://dictionary.cambridge.org/us/dictionary/english/dad-joke" target="_blank" rel="noreferrer">Cambridge Dictionary 的 dad joke 定義</a>
+      <a href="https://doi.org/10.26613/esic.5.2.248" target="_blank" rel="noreferrer">Hye-Knudsen 對老爸式幽默的研究</a>
+      <a href="https://www.cite.com.tw/book?id=29037" target="_blank" rel="noreferrer">曹銘宗《台灣人也不知道的台式國語》</a>
+      <a href="https://shuj.shu.edu.tw/blog/2021/05/02/籃球場上特殊文化-垃圾話與小動作/" target="_blank" rel="noreferrer">世新大學《小世界》談籃球場上的垃圾話</a></p>
+    </div>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="downloadTitle">
+    <div class="dialog-title">
+      <h2 id="downloadTitle">下載圖表</h2>
+      <button type="button" class="close" aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="body">
+      <p>圖檔收錄 A 到 F 的預設判讀。離線網頁包含所有投稿，無須連網就可以抽笑話。</p>
+      <div class="files">
+        <a download href="downloads/joke-overlaps.png"><strong>高解析度圖片</strong><span>PNG · 3960 × 2880</span></a>
+        <a download href="downloads/joke-overlaps.pdf"><strong>附來源連結的向量圖</strong><span>PDF</span></a>
+        <a download href="downloads/joke-overlaps.svg"><strong>可編輯向量圖</strong><span>SVG</span></a>
+        <a download href="downloads/joke-intersections.html"><strong>離線互動網頁</strong><span>HTML</span></a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="library" aria-labelledby="libraryTitle">
+    <div class="dialog-title">
+      <h2 id="libraryTitle">全部笑話</h2>
+      <button type="button" class="close" aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="body">
+      <input type="search" id="search" placeholder="找笑話、分類或投稿人" aria-label="找笑話、分類或投稿人" autocomplete="off">
+      <div id="choices"></div>
+      <p id="empty" role="status" hidden>找不到相符的笑話，換個關鍵字試試。</p>
+    </div>
+  </dialog>
+  <dialog id="contribute" aria-labelledby="contributeTitle">
+    <div class="dialog-title">
+      <h2 id="contributeTitle">貢獻笑話</h2>
+      <button type="button" class="close" aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="body">
+      <h3>你有一則剛好落在交集裡的笑話嗎？</h3>
+      <p>寫下台詞、誰對誰說，還有你覺得它屬於哪些類別。也歡迎拿同一句話，換個情境挑戰原本的分類。</p>
+      <div class="files">
+        <a href="https://github.com/tmt514/venn-diagram-examples/issues/new?template=joke.yml" target="_blank" rel="noreferrer"><strong>填表投稿 ↗</strong><span>開一則 GitHub Issue</span></a>
+        <a href="https://github.com/tmt514/venn-diagram-examples/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer"><strong>送 Pull Request ↗</strong><span>看範例，新增一個 JSON 檔</span></a>
+      </div>
+      <p>投稿需要 GitHub 帳號，內容會公開。合併後，笑話就會加入抽選。</p>
+    </div>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manualTitle">
+    <div class="dialog-title">
+      <h2 id="manualTitle">分享這則笑話</h2>
+      <button type="button" class="close" aria-label="關閉"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="body">
+      <label>複製這個網址，就能分享目前的例子和判讀。<input type="text" id="share-url" readonly></label>
+      <button class="primary" type="button" id="retry">複製網址</button>
+    </div>
+  </dialog>
+  <!-- catalog -->
+  <script src="jokes.js"></script>
+</body>
+</html>

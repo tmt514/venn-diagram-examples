@@ -1,0 +1,13 @@
+{
+  "title": "數字笑話",
+  "setup": "為什麼 6 怕 7？",
+  "punchline": "因為 seven ate nine。",
+  "highlight": "ate",
+  "tags": ["諧音梗", "冷笑話", "dad joke"],
+  "explanation": "ate（吃了）和 eight（八）同音。把 7、8、9 唸一遍，就知道 9 到哪去了。",
+  "art": "numbers",
+  "sources": [
+    { "label": "Ellii 父親節教材第 10 則", "url": "https://ellii.com/blog/12-dad-jokes-for-fathers-day" },
+    { "label": "Hong（2019）例 3", "url": "https://www.academypublication.com/issues2/tpls/vol09/02/12.pdf#page=2" }
+  ]
+}

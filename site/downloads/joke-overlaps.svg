@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1980" height="1440" viewBox="0 0 1980 1440" xml:lang="zh-Hant" role="img" aria-labelledby="title desc">
+  <title id="title">笑話複雜度類別圖 · 五類分離猜想的反例</title>
+  <desc id="desc">這張五集合文氏圖用字母標示六種讀法。A 是諧音梗、冷笑話和 dad joke 的交集。B 兼具諧音梗和冷笑話。C 和 D 分別示範兩者可以獨立出現。自編例子 E 和 F 比較棋友與父子互嗆時，同一句話可以怎樣同時屬於五類。圖形面積不代表頻率。</desc>
+  <style>
+    text { fill:#192336; font-family:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+    .title, .chapter, .saying { font-family:"Songti TC","Noto Serif CJK TC",serif; font-weight:bold; }
+    .title { font-size:67px; letter-spacing:3px; }
+    .italic { font:italic 46px "Baskerville","Georgia",serif; }
+    .outline { fill:none; stroke-width:4.5; }
+    .drawing { stroke:#1d2534; stroke-width:4.8; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .set { font-size:42px; font-weight:700; letter-spacing:1px; }
+    .dad { font-family:"Georgia","Times New Roman",serif; font-size:46px; font-weight:bold; }
+    .criterion { font-size:26px; fill:#364154; }
+    .marker { font:700 30px "Helvetica Neue",Arial,sans-serif; text-anchor:middle; }
+    .chapter { font-size:41px; letter-spacing:1.2px; }
+    .label { font-size:35px; font-weight:700; }
+    .saying { font-size:49px; }
+    .detail { font-size:30px; fill:#2a3648; }
+    .line { stroke:#1d293b; stroke-width:2.6; }
+    .minor { font-size:25px; fill:#4b5567; }
+    .cap { font-family:"STIX Two Math","Cambria Math","DejaVu Sans",serif; font-weight:normal; }
+  </style>
+  <rect width="1980" height="1440" fill="#fffdf8"/>
+  <g id="header">
+    <text class="title" x="75" y="104">笑話複雜度類別圖</text>
+    <text class="italic" x="1905" y="102" text-anchor="end">Joke Complexity Classes</text>
+    <path class="line" d="M75 144H1905"/>
+  </g>
+  <g id="venn">
+    <g id="pun-area" fill="#60d3b0" fill-opacity=".205"><ellipse cx="647.12" cy="636.02" rx="439.02" ry="228.29" transform="rotate(-96 647.12 636.02)"/></g>
+    <g id="cold-area" fill="#7abcff" fill-opacity=".205"><ellipse cx="745.69" cy="754.31" rx="439.02" ry="228.29" transform="rotate(-24 745.69 754.31)"/></g>
+    <g id="dad-area" fill="#ffcb51" fill-opacity=".205"><ellipse cx="663.65" cy="884.61" rx="439.02" ry="228.29" transform="rotate(48 663.65 884.61)"/></g>
+    <g id="bad-area" fill="#ff8a68" fill-opacity=".205"><ellipse cx="514.38" cy="846.85" rx="439.02" ry="228.29" transform="rotate(120 514.38 846.85)"/></g>
+    <g id="trash-area" fill="#b488ed" fill-opacity=".205"><ellipse cx="504.16" cy="693.21" rx="439.02" ry="228.29" transform="rotate(192 504.16 693.21)"/></g>
+    <g id="pun-boundary" class="outline" stroke="#087c6b"><ellipse cx="647.12" cy="636.02" rx="439.02" ry="228.29" transform="rotate(-96 647.12 636.02)"/></g>
+    <g id="cold-boundary" class="outline" stroke="#296abd"><ellipse cx="745.69" cy="754.31" rx="439.02" ry="228.29" transform="rotate(-24 745.69 754.31)"/></g>
+    <g id="dad-boundary" class="outline" stroke="#b27608"><ellipse cx="663.65" cy="884.61" rx="439.02" ry="228.29" transform="rotate(48 663.65 884.61)"/></g>
+    <g id="bad-boundary" class="outline" stroke="#c84b36"><ellipse cx="514.38" cy="846.85" rx="439.02" ry="228.29" transform="rotate(120 514.38 846.85)"/></g>
+    <g id="trash-boundary" class="outline" stroke="#8051ad"><ellipse cx="504.16" cy="693.21" rx="439.02" ry="228.29" transform="rotate(192 504.16 693.21)"/></g>
+  </g>
+  <g id="pun-label">
+    <g class="drawing" transform="translate(612 264) scale(.67)">
+      <path d="M-42 -44H-11Q14 -44 14 -20V-8Q14 15 -11 15H-30L-52 31L-51 14Q-69 10 -69 -8V-20Q-69 -44 -42 -44Z" fill="#fffdf8"/>
+      <path d="M-52 -14V-19M-41 -9V-25M-30 -4V-30M-19 -10V-24M-8 -15V-19" stroke-width="5.6"/>
+      <path d="M10 -14H42Q67 -14 67 10V21Q67 39 49 44L50 57L29 45H10Q-14 45 -14 21V10Q-14 -14 10 -14Z" fill="#57d1b4"/>
+      <path d="M4 18V13M15 23V7M26 28V2M37 22V8M48 17V13" stroke-width="5.6"/>
+      <path d="M37 -32L46 -46M50 -24L65 -30"/>
+    </g>
+    <text class="set" x="612" y="348" text-anchor="middle" >諧音梗</text>
+    <text class="criterion" x="612" y="388" text-anchor="middle" >同音或近音</text>
+  </g>
+  <g id="cold-label">
+    <g class="drawing" transform="translate(1025 573) scale(.67)">
+      <path d="M-51 -13Q-51 -21 -44 -26L-19 -43Q-13 -47 -5 -46L36 -41Q47 -40 47 -30V18Q47 25 41 30L18 48Q14 51 7 50L-40 45Q-51 44 -51 33Z" fill="#75bafa"/>
+      <path d="M-48 -22L-18 -43Q-13 -47 -5 -46L36 -41Q43 -40 45 -36L15 -14Z" fill="#f9fdff" stroke="none"/>
+      <path d="M-51 -14Q-51 -24 -40 -23L7 -18Q18 -17 18 -6V40Q18 51 7 50L-40 45Q-51 44 -51 33Z" fill="#b5e5ff"/>
+      <path d="M15 -14L44 -35M-49 -21L-19 -43Q-13 -47 -5 -46L36 -41Q44 -40 46 -35" stroke-width="4"/>
+      <path d="M-32 1L-27 6L-34 10M-2 4L-8 8L-2 13M-33 27L-25 21L-18 29L-11 23L-4 30" stroke-width="4.5"/>
+      <path d="M-68 -10L-78 0L-69 10L-78 20M64 -5L74 5L65 15L74 25" stroke-width="4"/>
+      <path d="M68 -52V-22M55 -45L81 -29M55 -29L81 -45" stroke-width="4" stroke="#326cb5"/>
+    </g>
+    <text class="set" x="1025" y="657" text-anchor="middle" >冷笑話</text>
+    <text class="criterion" x="1025" y="697" text-anchor="middle" >笑點讓人一愣</text>
+  </g>
+  <g id="dad-label">
+    <g class="drawing" transform="translate(873 1071) scale(.67)">
+      <path d="M-48 -37Q-32 -47 -18 -39M19 -42Q34 -54 51 -47" stroke-width="6"/>
+      <path d="M-61 -22L-56 0Q-54 11 -42 11H-25Q-13 11 -10 0L-6 -22ZM6 -22L10 0Q13 11 25 11H42Q54 11 56 0L61 -22Z" fill="#fffcf2" stroke-width="6"/>
+      <path d="M-68 -21H-60M60 -21H68M-8 -13Q0 -18 8 -13" stroke-width="6"/>
+      <path d="M-43 -11L-49 -4M-32 -11L-42 1M30 -11L24 -4M41 -11L31 1" stroke="#edb545" stroke-width="4"/>
+      <path d="M0 26Q-12 12 -29 29Q-43 45 -54 30C-53 55 -22 58 0 43C22 58 53 55 54 30Q43 45 29 29Q12 12 0 26Z" fill="#1d2534"/>
+      <path d="M81 -45Q83 -30 95 -29Q83 -26 81 -12Q78 -26 67 -29Q79 -31 81 -45ZM-79 0Q-78 12 -67 14Q-78 16 -79 28Q-81 16 -92 14Q-81 12 -79 0Z" stroke-width="3.3" fill="#ffb921"/>
+    </g>
+    <text class="dad" x="873" y="1155" text-anchor="middle" >dad joke</text>
+    <text class="criterion" x="873" y="1195" text-anchor="middle" >溫和又老套</text>
+  </g>
+  <g id="bad-label">
+    <g class="drawing" transform="translate(360 1073) scale(.67) rotate(-7)">
+      <path d="M-47 5C-46 -25 -31 -47 0 -47C30 -47 46 -24 46 3C46 15 51 20 59 24Q70 31 61 38C51 47 31 40 27 40Q23 53 6 51C-5 50 -10 42 -9 35C-24 35 -34 33 -39 39C-47 45 -62 41 -61 33C-60 24 -48 24 -47 5Z" fill="#ff876b"/>
+      <path d="M-35 -17Q-29 -32 -13 -35" stroke="#fff9ee" stroke-width="6"/>
+      <path d="M-25 -9L-12 4M-12 -9L-25 4M12 -9L25 4M25 -9L12 4M-17 22Q-12 12 -3 18T13 14" stroke-width="5.5"/>
+      <path d="M-61 -8L-73 -15M-55 -24L-61 -35M57 -8Q60 -18 67 -26Q78 -3 66 -1Q58 0 57 -8Z" fill="#ff876b" stroke-width="4"/>
+    </g>
+    <text class="set" x="360" y="1157" text-anchor="middle" >爛梗</text>
+    <text class="criterion" x="360" y="1197" text-anchor="middle" >聽者嫌無趣</text>
+  </g>
+  <g id="trash-label">
+    <g class="drawing" transform="translate(208 585) scale(.67)">
+      <g transform="translate(-16 4) rotate(-7)">
+        <path d="M-36 -16L-30 40Q-29 48 -21 48H21Q29 48 30 40L36 -16Z" fill="#b79ce8"/>
+        <path d="M-17 -2L-14 33M0 -2V33M17 -2L14 33" stroke-width="4"/>
+        <rect x="-40" y="-22" width="80" height="10" rx="4" fill="#fffdf8"/>
+        <g transform="translate(-2 -36) rotate(-14)">
+          <path d="M-14 -2V-10Q-14 -15 -9 -15H9Q14 -15 14 -10V-2"/>
+          <path d="M-39 -2Q-38 -8 -30 -8H30Q38 -8 39 -2V3H-39Z" fill="#b79ce8"/>
+        </g>
+      </g>
+      <path d="M41 -49Q76 -49 76 -23Q76 4 42 4L23 15L24 0Q9 -6 9 -23Q9 -49 41 -49Z" fill="#fffdf8"/>
+      <path d="M24 -20Q36 -38 46 -28Q54 -15 42 -13Q29 -12 34 -24Q45 -37 60 -17M-69 -12L-80 -19M-68 2H-81" stroke-width="4"/>
+    </g>
+    <text class="set" x="208" y="669" text-anchor="middle" >垃圾話</text>
+    <text class="criterion" x="208" y="709" text-anchor="middle" >互嘴或挑釁</text>
+  </g>
+  <g id="example-A" data-sets="7">
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="756" cy="957" r="23.5"/>
+    <text class="marker" x="756" y="967.7" text-anchor="middle" style="fill:#fffdf8">A</text>
+  </g>
+  <g id="example-B" data-sets="3">
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="825" cy="527" r="23.5"/>
+    <text class="marker" x="825" y="537.7" text-anchor="middle" style="fill:#fffdf8">B</text>
+  </g>
+  <g id="example-C" data-sets="1">
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="724" cy="386" r="23.5"/>
+    <text class="marker" x="724" y="396.7" text-anchor="middle" style="fill:#fffdf8">C</text>
+  </g>
+  <g id="example-D" data-sets="2">
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="1006" cy="751" r="23.5"/>
+    <text class="marker" x="1006" y="761.7" text-anchor="middle" style="fill:#fffdf8">D</text>
+  </g>
+  <g id="example-E" data-sets="17">
+    <circle fill="#fffdf8" stroke="#192336" stroke-width="3.2" cx="455" cy="490" r="23.5"/>
+    <text class="marker" x="455" y="500.7" text-anchor="middle" style="fill:#192336">E</text>
+  </g>
+  <g id="example-F" data-sets="31">
+    <circle fill="#fffdf8" stroke="#192336" stroke-width="3.2" cx="615" cy="708" r="23.5"/>
+    <text class="marker" x="615" y="718.7" text-anchor="middle" style="fill:#192336">F</text>
+    <text class="saying" x="615" y="799" text-anchor="middle" >五類交集</text>
+    <text class="criterion" x="617" y="850" text-anchor="middle" style="letter-spacing:5px">棋蹟／奇蹟</text>
+  </g>
+  <g id="published-examples">
+    <text class="chapter" x="1213" y="236" text-anchor="start" >五類分離猜想的反例</text>
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="1237" cy="308" r="23.5"/>
+    <text class="marker" x="1237" y="318.7" text-anchor="middle" style="fill:#fffdf8">A</text>
+    <text class="label" x="1284" y="321" text-anchor="start" >諧音梗 <tspan class="cap">∩</tspan> 冷笑話 <tspan class="cap">∩</tspan> dad joke</text>
+    <text class="detail" x="1284" y="373" text-anchor="start" >為什麼 6 怕 7？因為 seven ate nine。</text>
+    <text class="detail" x="1284" y="418" text-anchor="start" >ate（吃了）和 eight（八）同音。</text>
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="1237" cy="496" r="23.5"/>
+    <text class="marker" x="1237" y="506.7" text-anchor="middle" style="fill:#fffdf8">B</text>
+    <text class="label" x="1284" y="509" text-anchor="start" >諧音梗 <tspan class="cap">∩</tspan> 冷笑話</text>
+    <text class="detail" x="1284" y="561" text-anchor="start" >故宮把一頭長大後不再回家的鹿，</text>
+    <text class="detail" x="1284" y="606" text-anchor="start" >叫作「不歸鹿」，取「不歸路」的諧音。</text>
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="1237" cy="677" r="23.5"/>
+    <text class="marker" x="1237" y="687.7" text-anchor="middle" style="fill:#fffdf8">C</text>
+    <text class="label" x="1284" y="690" text-anchor="start" >諧音梗也能當店名</text>
+    <text class="detail" x="1284" y="742" text-anchor="start" >甕仔雞店「台雞店」借了「台積電」的音。</text>
+    <circle fill="#192336" stroke="#fffdf8" stroke-width="3.2" cx="1237" cy="809" r="23.5"/>
+    <text class="marker" x="1237" y="819.7" text-anchor="middle" style="fill:#fffdf8">D</text>
+    <text class="label" x="1284" y="822" text-anchor="start" >冷笑話也可以不靠諧音</text>
+    <text class="detail" x="1284" y="874" text-anchor="start" >「什麼時候 1 + 1 = 3？」「算錯的時候。」</text>
+  </g>
+  <g id="chess">
+    <path stroke="#97a0a9" stroke-width="1.6" d="M1214 929H1905"/>
+    <text class="chapter" x="1213" y="1002" text-anchor="start" >同一句話，換個場合</text>
+    <text class="minor" x="1904" y="999" text-anchor="end" >自編情境</text>
+    <circle fill="#fffdf8" stroke="#192336" stroke-width="3.2" cx="1237" cy="1070" r="23.5"/>
+    <text class="marker" x="1237" y="1080.7" text-anchor="middle" style="fill:#192336">E</text>
+    <text class="label" x="1284" y="1083" text-anchor="start" >棋友互嗆，諧音梗 <tspan class="cap">∩</tspan> 垃圾話</text>
+    <text class="detail" x="1284" y="1135" text-anchor="start" >「我贏靠棋力，你贏靠棋蹟。」</text>
+    <circle fill="#fffdf8" stroke="#192336" stroke-width="3.2" cx="1237" cy="1199" r="23.5"/>
+    <text class="marker" x="1237" y="1209.7" text-anchor="middle" style="fill:#192336">F</text>
+    <text class="label" x="1284" y="1212" text-anchor="start" >老爸每盤都這樣嗆，五類全中</text>
+    <text class="detail" x="1284" y="1264" text-anchor="start" >我愣了兩秒。「爸，好冷。這爛梗又來了！」</text>
+  </g>
+  <g id="caption">
+    <path class="line" d="M75 1315H1905"/>
+    <text class="minor" x="75" y="1370" text-anchor="start" >每個字母代表一種情境下的判讀。面積不代表頻率，沒有字母的區域也可能有例子。</text>
+    <text class="minor" x="75" y="1411" text-anchor="start" >例子出處　A　Ellii 父親節教材、Hong（2019）例 3　　 B　故宮冷笑話（聯合新聞網）　　 C　《芭樂人類學》　　 D　Hong（2019）例 6</text>
+  </g>
+</svg>

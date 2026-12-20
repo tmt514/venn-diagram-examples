@@ -1,0 +1,12 @@
+{
+  "title": "算錯的時候",
+  "setup": "什麼時候 1 + 1 = 3？",
+  "punchline": "算錯的時候。",
+  "highlight": "算錯",
+  "tags": ["冷笑話"],
+  "explanation": "題目聽起來像在考數學，答案卻在講粗心。這個冷笑話完全不用諧音。",
+  "art": "math",
+  "sources": [
+    { "label": "改寫自 Hong（2019）例 6", "url": "https://www.academypublication.com/issues2/tpls/vol09/02/12.pdf#page=2" }
+  ]
+}
