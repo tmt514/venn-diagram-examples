@@ -77,19 +77,18 @@
     }
   }
 
-  // Page through six choices at a time. The URL always uses the stable file ID.
+  // Only the shortcut buttons are grouped. Arrows follow the full list.
   const pageSize = 6
-  const pageCount = Math.ceil(jokes.length / pageSize)
   const tabs = document.querySelector('.tabs')
   let page = -1
 
-  function turnPage(step) {
-    const next = (page + step + pageCount) % pageCount
-    select(jokes[next * pageSize].id)
+  function stepJoke(step) {
+    const index = (current.index + step + jokes.length) % jokes.length
+    select(jokes[index].id)
   }
 
-  get('prev').addEventListener('click', () => turnPage(-1))
-  get('next').addEventListener('click', () => turnPage(1))
+  get('prev').addEventListener('click', () => stepJoke(-1))
+  get('next').addEventListener('click', () => stepJoke(1))
 
   function updateTabs() {
     const selectedPage = Math.floor(current.index / pageSize)
