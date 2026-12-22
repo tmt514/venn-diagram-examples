@@ -1,9 +1,9 @@
 {
-  "title": "龍潭不靠海",
-  "setup": "為什麼龍潭區不靠海？",
-  "punchline": "因為龍潭 no sea",
-  "highlight": "龍潭 no sea",
+  "title": "龍潭不能捲",
+  "setup": "為什麼很多資工系的課（尤其是底層相關的）不能在龍潭捲？",
+  "punchline": "因為龍潭 no C，而資工系的課很多都跟C語言有關",
+  "highlight": "龍潭 no C",
   "tags": ["諧音梗", "冷笑話"],
-  "explanation": "龍潭 no sea 與 long time no see 好久不見諧音",
+  "explanation": "龍潭 no C 與 long time no see 好久不見諧音",
   "author": "許博翔"
 }
